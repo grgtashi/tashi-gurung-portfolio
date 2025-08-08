@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tashi Tshering Gurung — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">Tashi Tshering Gurung</a>
+      <button class="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation">Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#home" aria-current="page">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <img src="tashi.jpg" alt="Tashi Tshering Gurung" class="profile-pic" width="140" height="140" />
+      <h1>Hello, I'm <span class="highlight">Tashi Tshering Gurung</span></h1>
+      <p class="subtitle">Web Developer & UI/UX Enthusiast</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about-section">
+      <h2>About Me</h2>
+      <p>
+        Hi! I'm Tashi Tshering Gurung, a passionate web developer and UI/UX enthusiast. I love creating beautiful, accessible, and user-friendly digital experiences. I'm always learning new technologies and design trends to improve my skills. When I'm not coding, I enjoy exploring new ideas, reading, and connecting with creative people.
+      </p>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider">
+      <svg viewBox="0 0 1440 80" width="100%" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#F6E9D7" d="M0,80 C480,0 960,160 1440,80 L1440,0 L0,0 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Projects Section -->
+      <section id="projects" class="projects-section">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button data-filter="all" class="filter-btn active" aria-pressed="true">All</button>
+        <button data-filter="web" class="filter-btn" aria-pressed="false">Web</button>
+        <button data-filter="uiux" class="filter-btn" aria-pressed="false">UI/UX</button>
+      </div>
+      <div class="projects-grid" id="projects-grid" aria-live="polite">
+        <article class="project-card web">
+          <h3>Web Project</h3>
+          <p>Web related project.</p>
+          <p class="small">HTML • CSS • JS</p>
+        </article>
+        <article class="project-card uiux">
+          <h3>UI Case Study</h3>
+          <p>Mobile-first UI/UX case study and prototype.</p>
+          <p class="small">Figma • Prototype</p>
+        </article>
+        <article class="project-card uiux">
+          <h3>UI/UX project</h3>
+          <p>A project related to UI/UX</p>
+        </article>
+        <!-- Add more projects as needed -->
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider">
+      <svg viewBox="0 0 1440 80" width="100%" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#F6E9D7" d="M0,80 C480,0 960,160 1440,80 L1440,0 L0,0 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+      <h2>Contact</h2>
+      <form class="contact-form" autocomplete="off">
+        <label>
+          Name
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Tashi Tshering Gurung</p>
+    </div>
+  </footer>
+  <script>
+    // Responsive nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !expanded);
+      primaryNav.classList.toggle('open');
+    });
+
+    // Project filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('.project-card');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+        const filter = this.getAttribute('data-filter');
+        projects.forEach(project => {
+          if (filter === 'all' || project.classList.contains(filter)) {
+            project.classList.remove('hide');
+          } else {
+            project.classList.add('hide');
+          }
+        });
+      });
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form handler (no backend, just a thank you)
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for your message, Tashi will get back to you soon!');
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
